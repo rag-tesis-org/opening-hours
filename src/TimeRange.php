@@ -111,6 +111,12 @@ readonly class TimeRange implements TimeDataContainer
         return $this->start->isAfter($this->end);
     }
 
+    /** Checks that the range covers the whole day, from 00:00 to 24:00. */
+    public function isFullDay(): bool
+    {
+        return $this->start->format() === '00:00' && $this->end->format() === '24:00';
+    }
+
     public function overflowsNextDay(): bool
     {
         return $this->isReversed();
